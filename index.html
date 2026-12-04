@@ -1088,6 +1088,19 @@
       border-bottom: 1px solid rgba(201, 162, 92, 0.35);
       aspect-ratio: 4 / 3;
       width: 100%;
+      overflow: hidden;
+    }
+
+    .patisserie-card .photo-box img,
+    .dish-card .photo-box img,
+    .masonry-item .photo-box img {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .patisserie-card:hover .photo-box img,
+    .dish-card:hover .photo-box img,
+    .masonry-item:hover .photo-box img {
+      transform: scale(1.04);
     }
 
     .patisserie-card-body {
@@ -1116,18 +1129,16 @@
       font-weight: 600;
       color: #6B4429;
       font-variant-numeric: tabular-nums;
-      padding-top: 6px;
+      padding-top: 8px;
       border-top: 1px solid rgba(201, 162, 92, 0.28);
     }
 
     .patisserie-price-tag {
       font-weight: 700;
       color: var(--cocoa);
-      background: #F4E9D2;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      letter-spacing: 0.03em;
+      font-size: 0.9rem;
+      letter-spacing: 0.01em;
+      font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
 
@@ -2083,21 +2094,23 @@
     }
 
     /* ============================================================
-       SHARED LIGHTBOX (ALL 90 PHOTOS + ZOOM + SWIPE + WHATSAPP)
+       BOUTIQUE ITEM VIEW SHEET (ALL 90 ITEMS + ZOOM + PDP CONTROLS)
        ============================================================ */
     .lightbox {
       position: fixed;
       inset: 0;
       z-index: 140;
-      background: rgba(24, 14, 20, 0.92);
+      background: rgba(28, 16, 12, 0.76);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      color: #FFFBF4;
+      color: var(--cocoa);
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .lightbox.open {
@@ -2105,45 +2118,91 @@
       pointer-events: auto;
     }
 
+    .lb-sheet {
+      width: min(1140px, 100%);
+      max-height: 92vh;
+      background: #FFFBF4;
+      border: 1px solid rgba(201, 162, 92, 0.45);
+      border-radius: 26px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.24fr) minmax(340px, 0.88fr);
+      box-shadow: 0 32px 84px rgba(18, 9, 6, 0.42);
+      transform: translateY(12px) scale(0.985);
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .lightbox.open .lb-sheet {
+      transform: translateY(0) scale(1);
+    }
+
+    .lb-gallery {
+      --lb-tint: #EAF5EE;
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255, 251, 244, 0.72) 0%, transparent 70%),
+        var(--lb-tint);
+      display: flex;
+      flex-direction: column;
+      min-height: 540px;
+      max-height: 92vh;
+      border-right: 1px solid rgba(58, 36, 24, 0.1);
+    }
+
     .lb-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 24px;
-      gap: 16px;
-      z-index: 3;
+      padding: 16px 20px 8px;
+      gap: 12px;
+      z-index: 4;
     }
 
     .lb-counter {
-      font-size: 0.88rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       font-variant-numeric: tabular-nums;
-      color: #F7E8D0;
+      color: rgba(58, 36, 24, 0.76);
     }
 
     .lb-top-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .lb-icon-btn {
-      width: 44px;
-      height: 44px;
+      min-width: 40px;
+      height: 40px;
+      padding: 0 12px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 251, 244, 0.35);
-      background: rgba(255, 251, 244, 0.08);
-      color: #FFFBF4;
-      display: grid;
-      place-items: center;
-      font-size: 1.15rem;
+      border: 1px solid rgba(58, 36, 24, 0.16);
+      background: rgba(255, 251, 244, 0.88);
+      color: var(--cocoa);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.84rem;
       font-weight: 700;
-      transition: background 0.2s ease;
+      white-space: nowrap;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
     }
 
     .lb-icon-btn:hover {
-      background: rgba(255, 251, 244, 0.22);
+      background: #FFFBF4;
+      border-color: rgba(58, 36, 24, 0.36);
+    }
+
+    .lb-close-btn {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      font-size: 1.35rem;
+      line-height: 1;
+      flex-shrink: 0;
     }
 
     .lb-stage {
@@ -2152,15 +2211,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 8px 68px;
+      padding: 10px 62px 14px;
       overflow: hidden;
       touch-action: none;
-    }
-
-    @media (max-width: 640px) {
-      .lb-stage {
-        padding: 8px 16px;
-      }
     }
 
     .lb-media-wrap {
@@ -2169,7 +2222,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.25s ease;
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
       cursor: zoom-in;
     }
 
@@ -2178,31 +2231,33 @@
     }
 
     .lb-img {
-      max-width: min(1160px, 86vw);
-      max-height: 72vh;
+      max-width: 100%;
+      max-height: 58vh;
       width: auto;
       height: auto;
-      border-radius: 16px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+      border-radius: 18px;
+      box-shadow: 0 20px 48px rgba(58, 36, 24, 0.18);
+      border: 1px solid rgba(255, 251, 244, 0.85);
       object-fit: contain;
       user-select: none;
+      background: #FFFBF4;
     }
 
     .lb-fallback-card {
       display: none;
-      width: min(520px, 84vw);
+      width: min(440px, 100%);
       aspect-ratio: 4 / 3;
       border-radius: 20px;
       background: linear-gradient(155deg, #FFFBF4 0%, #F5E6D3 100%);
-      border: 2px solid var(--gold);
+      border: 1.5px solid rgba(201, 162, 92, 0.65);
       color: var(--cocoa);
-      padding: 32px;
+      padding: 28px;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 12px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      gap: 10px;
+      box-shadow: 0 18px 42px rgba(58, 36, 24, 0.12);
     }
 
     .lb-fallback-card.show {
@@ -2213,71 +2268,277 @@
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 251, 244, 0.35);
-      background: rgba(24, 14, 20, 0.65);
-      color: #FFFBF4;
+      border: 1px solid rgba(58, 36, 24, 0.16);
+      background: rgba(255, 251, 244, 0.92);
+      color: var(--cocoa);
       display: grid;
       place-items: center;
       z-index: 4;
-      transition: background 0.2s ease;
+      box-shadow: 0 8px 20px rgba(58, 36, 24, 0.12);
+      transition: background 0.18s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .lb-nav:hover {
-      background: rgba(255, 251, 244, 0.22);
+      background: #FFFBF4;
+      transform: translateY(-50%) scale(1.06);
     }
 
-    .lb-nav--prev { left: 18px; }
-    .lb-nav--next { right: 18px; }
+    .lb-nav--prev { left: 14px; }
+    .lb-nav--next { right: 14px; }
 
-    .lb-bottom {
-      padding: 14px 24px 22px;
+    /* Interactive Section Filmstrip Rail */
+    .lb-thumbs {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      max-width: 1120px;
-      width: 100%;
-      margin: 0 auto;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 20px 18px;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
 
-    .lb-caption-block {
+    .lb-thumbs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .lb-thumb-btn {
+      flex: 0 0 58px;
+      height: 58px;
+      padding: 0;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      background: rgba(255, 251, 244, 0.8);
+      overflow: hidden;
+      opacity: 0.62;
+      transition: opacity 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .lb-thumb-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .lb-thumb-btn.active {
+      opacity: 1;
+      border-color: var(--cocoa);
+      box-shadow: 0 6px 14px rgba(58, 36, 24, 0.18);
+    }
+
+    .lb-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .lb-thumb-fallback {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--cocoa);
+      background: #F4E9D2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Right Panel: Contiguous Boutique Purchase & Story Module */
+    .lb-details {
+      padding: 24px 28px 26px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 16px;
+      overflow-y: auto;
+      max-height: 92vh;
+      background: #FFFBF4;
     }
 
-    .lb-caption {
-      margin: 0;
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: #FFFBF4;
+    .lb-details-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     .lb-sub {
       margin: 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #82491F;
+    }
+
+    .lb-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(58, 36, 24, 0.1);
+    }
+
+    .lb-caption {
+      margin: 0;
+      font-family: "Dela Gothic One", sans-serif;
+      font-size: clamp(1.22rem, 2.1vw, 1.62rem);
+      line-height: 1.22;
+      color: var(--cocoa);
+      text-wrap: balance;
+    }
+
+    .lb-price-rating-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .lb-price-display {
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--cocoa);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+
+    .lb-price-unit {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: rgba(58, 36, 24, 0.62);
+      margin-left: 6px;
+    }
+
+    .lb-story-note {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.58;
+      color: rgba(58, 36, 24, 0.8);
+    }
+
+    .lb-option-block {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lb-option-block.show {
+      display: flex;
+    }
+
+    .lb-option-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(58, 36, 24, 0.68);
+    }
+
+    .lb-variants {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .lb-variant-btn {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(58, 36, 24, 0.16);
+      background: #FFFBF4;
+      color: var(--cocoa);
       font-size: 0.82rem;
-      color: rgba(255, 251, 244, 0.72);
+      font-weight: 600;
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .lb-variant-btn:hover {
+      border-color: rgba(58, 36, 24, 0.45);
+      background: #F9F2E4;
+    }
+
+    .lb-variant-btn.active {
+      background: var(--cocoa);
+      border-color: var(--cocoa);
+      color: var(--cream);
+    }
+
+    .lb-purchase-bar {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .lb-purchase-bar.show {
+      display: flex;
+    }
+
+    .lb-qty-cta-row {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .lb-qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1.5px solid rgba(58, 36, 24, 0.2);
+      border-radius: 12px;
+      background: #FFFBF4;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .lb-qty-stepper button {
+      width: 38px;
+      height: 46px;
+      border: none;
+      background: transparent;
+      color: var(--cocoa);
+      font-size: 1.05rem;
+      font-weight: 700;
+      transition: background 0.16s ease;
+    }
+
+    .lb-qty-stepper button:hover {
+      background: rgba(58, 36, 24, 0.08);
+    }
+
+    .lb-qty-stepper span {
+      min-width: 28px;
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
     }
 
     .lb-wa-btn {
       display: none;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      padding: 11px 20px;
+      width: 100%;
+      padding: 12px 18px;
       border-radius: 12px;
-      background: var(--mint);
+      border: 1.5px solid rgba(58, 36, 24, 0.22);
+      background: transparent;
       color: var(--cocoa);
       font-size: 0.82rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       text-decoration: none;
       white-space: nowrap;
-      transition: transform 0.2s ease, background 0.2s ease;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
     }
 
     .lb-wa-btn.show {
@@ -2285,8 +2546,98 @@
     }
 
     .lb-wa-btn:hover {
-      background: #D6F0E2;
-      transform: translateY(-1px);
+      background: rgba(58, 36, 24, 0.06);
+      border-color: var(--cocoa);
+    }
+
+    /* Guest Review Highlight inside Item View */
+    .lb-review-preview {
+      margin-top: 2px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #F9F3E7;
+      border: 1px solid rgba(201, 162, 92, 0.34);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .lb-review-preview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--cocoa);
+    }
+
+    .lb-review-preview-quote {
+      margin: 0;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: rgba(58, 36, 24, 0.82);
+    }
+
+    .lb-review-link {
+      align-self: flex-start;
+      border: none;
+      background: transparent;
+      padding: 2px 0 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #82491F;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .lb-service-strip {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(58, 36, 24, 0.1);
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: rgba(58, 36, 24, 0.68);
+    }
+
+    @media (max-width: 920px) {
+      .lightbox {
+        padding: 12px;
+      }
+      .lb-sheet {
+        grid-template-columns: 1fr;
+        max-height: 94vh;
+        overflow-y: auto;
+      }
+      .lb-gallery {
+        min-height: 340px;
+        max-height: none;
+        border-right: none;
+        border-bottom: 1px solid rgba(58, 36, 24, 0.1);
+      }
+      .lb-stage {
+        padding: 8px 48px 12px;
+      }
+      .lb-img {
+        max-height: 44vh;
+      }
+      .lb-details {
+        max-height: none;
+        padding: 20px 20px 24px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .lb-stage {
+        padding: 8px 14px 10px;
+      }
+      .lb-nav {
+        width: 38px;
+        height: 38px;
+      }
+      .lb-variants {
+        grid-template-columns: 1fr;
+      }
     }
 
     /* ============================================================
@@ -2389,28 +2740,24 @@
       color: var(--cream);
     }
 
-    .lb-actions-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
     .lb-cart-btn {
       display: none;
+      flex: 1;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      padding: 11px 18px;
+      height: 46px;
+      padding: 0 20px;
       border-radius: 12px;
-      border: 1.5px solid #F7D6B8;
-      background: #F7D6B8;
-      color: var(--cocoa);
-      font-size: 0.82rem;
+      border: none;
+      background: var(--cocoa);
+      color: var(--cream);
+      font-size: 0.84rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       white-space: nowrap;
-      transition: transform 0.2s ease, opacity 0.2s ease;
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.18s ease;
     }
 
     .lb-cart-btn.show {
@@ -2426,18 +2773,20 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 251, 244, 0.38);
-      background: rgba(255, 251, 244, 0.1);
-      color: #FFFBF4;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(58, 36, 24, 0.16);
+      background: #F9F3E7;
+      color: var(--cocoa);
       font-size: 0.8rem;
       font-weight: 700;
       white-space: nowrap;
+      transition: background 0.18s ease, border-color 0.18s ease;
     }
 
     .lb-rate-btn:hover {
-      background: rgba(255, 251, 244, 0.2);
+      background: #F2E7D3;
+      border-color: rgba(58, 36, 24, 0.34);
     }
 
     /* Slide-Over Cart Drawer */
@@ -4128,41 +4477,74 @@
   </main>
 
   <!-- ============================================================
-       SHARED LIGHTBOX (ALL 90 PHOTOS)
+       BOUTIQUE ITEM VIEW SHEET (ALL 90 ITEMS + ZOOM + PDP CONTROLS)
        ============================================================ -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo lightbox" aria-hidden="true">
-    <div class="lb-top">
-      <div class="lb-counter" id="lbCounter">1 / 90</div>
-      <div class="lb-top-actions">
-        <button class="lb-icon-btn" id="lbZoomBtn" type="button" aria-label="Toggle zoom" title="Zoom in or out">+</button>
-        <button class="lb-icon-btn" id="lbCloseBtn" type="button" aria-label="Close lightbox">&times;</button>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbCaption" aria-hidden="true">
+    <div class="lb-sheet">
+      <div class="lb-gallery" id="lbGallery">
+        <div class="lb-top">
+          <div class="lb-counter" id="lbCounter">1 / 90</div>
+          <div class="lb-top-actions">
+            <button class="lb-icon-btn" id="lbZoomBtn" type="button" aria-label="Toggle zoom" title="Zoom in or out">Zoom +</button>
+          </div>
+        </div>
+
+        <div class="lb-stage" id="lbStage">
+          <button class="lb-nav lb-nav--prev" id="lbPrevBtn" type="button" aria-label="Previous item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+
+          <div class="lb-media-wrap" id="lbMediaWrap">
+            <img class="lb-img" id="lbImg" src="" alt="" width="1400" height="1050" />
+            <div class="lb-fallback-card" id="lbFallback"></div>
+          </div>
+
+          <button class="lb-nav lb-nav--next" id="lbNextBtn" type="button" aria-label="Next item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <div class="lb-thumbs" id="lbThumbs" aria-label="Browse nearby items"></div>
       </div>
-    </div>
 
-    <div class="lb-stage" id="lbStage">
-      <button class="lb-nav lb-nav--prev" id="lbPrevBtn" type="button" aria-label="Previous photo">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-      </button>
+      <div class="lb-details">
+        <div class="lb-details-head">
+          <p class="lb-sub" id="lbSub"></p>
+          <button class="lb-icon-btn lb-close-btn" id="lbCloseBtn" type="button" aria-label="Close item view">&times;</button>
+        </div>
 
-      <div class="lb-media-wrap" id="lbMediaWrap">
-        <img class="lb-img" id="lbImg" src="" alt="" width="1400" height="1050" />
-        <div class="lb-fallback-card" id="lbFallback"></div>
-      </div>
+        <div class="lb-title-block">
+          <h2 class="lb-caption" id="lbCaption"></h2>
+          <div class="lb-price-rating-row">
+            <div class="lb-price-display" id="lbPriceDisplay"></div>
+            <button class="lb-rate-btn" id="lbRateBtn" type="button" aria-label="Rate and review this item"></button>
+          </div>
+        </div>
 
-      <button class="lb-nav lb-nav--next" id="lbNextBtn" type="button" aria-label="Next photo">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-      </button>
-    </div>
+        <p class="lb-story-note" id="lbStoryNote"></p>
 
-    <div class="lb-bottom">
-      <div class="lb-caption-block">
-        <p class="lb-caption" id="lbCaption"></p>
-        <p class="lb-sub" id="lbSub"></p>
-      </div>
-      <div class="lb-actions-group">
-        <button class="lb-rate-btn" id="lbRateBtn" type="button" aria-label="Rate and review this item"></button>
-        <button class="lb-cart-btn" id="lbCartBtn" type="button">+ Add to Bag</button>
-        <a class="lb-wa-btn" id="lbWaBtn" href="#" target="_blank" rel="noopener noreferrer">Order this</a>
+        <div class="lb-option-block" id="lbVariantWrap">
+          <span class="lb-option-label">Choose Cake Weight</span>
+          <div class="lb-variants" id="lbVariants" role="radiogroup" aria-label="Cake weight options"></div>
+        </div>
+
+        <div class="lb-purchase-bar" id="lbPurchaseBar">
+          <div class="lb-qty-cta-row">
+            <div class="lb-qty-stepper" aria-label="Select quantity">
+              <button type="button" id="lbQtyMinus" aria-label="Decrease quantity">&minus;</button>
+              <span id="lbQtyVal">1</span>
+              <button type="button" id="lbQtyPlus" aria-label="Increase quantity">+</button>
+            </div>
+            <button class="lb-cart-btn" id="lbCartBtn" type="button">+ Add to Bag</button>
+          </div>
+          <a class="lb-wa-btn" id="lbWaBtn" href="#" target="_blank" rel="noopener noreferrer">Order on WhatsApp</a>
+        </div>
+
+        <div class="lb-review-preview" id="lbReviewPreview"></div>
+
+        <div class="lb-service-strip">
+          Handcrafted fresh in Jalandhar &middot; Urban Estate Phase 2 &amp; Model Town &middot; Open daily 11:00 AM&ndash;11:00 PM
+        </div>
       </div>
     </div>
   </div>
@@ -4788,6 +5170,7 @@
         }
         if (lightbox.classList.contains('open') && lbList[lbIndex] === id) {
           lbRateBtn.innerHTML = formatRatingHtml(id);
+          if (typeof renderLightboxReviewPreview === 'function') renderLightboxReviewPreview(id);
         }
         if (typeof videoLightbox !== 'undefined' && videoLightbox.classList.contains('open') && REELS_CATALOG[activeReelIndex]?.id === id) {
           vlbRateBtn.innerHTML = formatRatingHtml(id);
@@ -4829,29 +5212,33 @@
         badge.classList.toggle('show', totalQty > 0);
       }
 
-      function addToCart(photoId) {
+      function addToCart(photoId, addQty = 1, chosenVariantIdx = null) {
         const p = getItemMeta(photoId);
         if (!p) return;
+        const qtyToAdd = Math.max(1, Number(addQty) || 1);
+        const isCake = Boolean(p.isCustomCake);
+        const vIdx = isCake && chosenVariantIdx !== null ? chosenVariantIdx : 0;
         lastOrderReceipt = null;
-        const existing = cart.find((c) => c.id === photoId);
+        const existing = cart.find((c) => c.id === photoId && (!isCake || (c.variantIdx || 0) === vIdx));
         const itemLabel = p.productName || p.caption;
         if (existing) {
-          existing.qty += 1;
+          existing.qty += qtyToAdd;
         } else {
           cart.push({
             id: photoId,
             name: itemLabel,
-            qty: 1,
-            isCustomCake: Boolean(p.isCustomCake),
-            variantIdx: 0,
-            unitPrice: p.isCustomCake ? CAKE_VARIANTS[0].price : (p.unitPrice || 245)
+            qty: qtyToAdd,
+            isCustomCake: isCake,
+            variantIdx: vIdx,
+            unitPrice: isCake ? CAKE_VARIANTS[vIdx].price : (p.unitPrice || 245)
           });
         }
         saveCart();
         updateCartBadge();
         renderCart();
         const shortName = itemLabel.length > 34 ? itemLabel.slice(0, 34) + '…' : itemLabel;
-        showToast(`Added "${shortName}" to bag`, 'View Bag', openCart);
+        const qtyPrefix = qtyToAdd > 1 ? `${qtyToAdd} × ` : '';
+        showToast(`Added ${qtyPrefix}"${shortName}" to bag`, 'View Bag', openCart);
       }
 
       function createAddCartBtn(id, label) {
@@ -5980,17 +6367,28 @@
       reviewDots.forEach((d) => d.addEventListener('click', () => showReview(Number(d.dataset.review))));
 
       /* ============================================================
-         SHARED LIGHTBOX (SECTION ORDER, ZOOM, PINCH, SWIPE, KEYS)
+         BOUTIQUE ITEM VIEW SHEET (ZOOM, VARIANTS, FILMSTRIP, KEYS)
          ============================================================ */
       const lightbox = document.getElementById('lightbox');
+      const lbGallery = document.getElementById('lbGallery');
       const lbCounter = document.getElementById('lbCounter');
       const lbImg = document.getElementById('lbImg');
       const lbFallback = document.getElementById('lbFallback');
       const lbCaption = document.getElementById('lbCaption');
       const lbSub = document.getElementById('lbSub');
+      const lbPriceDisplay = document.getElementById('lbPriceDisplay');
+      const lbStoryNote = document.getElementById('lbStoryNote');
+      const lbVariantWrap = document.getElementById('lbVariantWrap');
+      const lbVariants = document.getElementById('lbVariants');
+      const lbPurchaseBar = document.getElementById('lbPurchaseBar');
+      const lbQtyMinus = document.getElementById('lbQtyMinus');
+      const lbQtyPlus = document.getElementById('lbQtyPlus');
+      const lbQtyVal = document.getElementById('lbQtyVal');
       const lbWaBtn = document.getElementById('lbWaBtn');
       const lbCartBtn = document.getElementById('lbCartBtn');
       const lbRateBtn = document.getElementById('lbRateBtn');
+      const lbReviewPreview = document.getElementById('lbReviewPreview');
+      const lbThumbs = document.getElementById('lbThumbs');
       const lbMediaWrap = document.getElementById('lbMediaWrap');
       const lbZoomBtn = document.getElementById('lbZoomBtn');
       const lbCloseBtn = document.getElementById('lbCloseBtn');
@@ -6002,13 +6400,137 @@
       let lbIndex = 0;
       let lbSectionName = '';
       let lbZoom = 1;
+      let lbQty = 1;
+      let lbVariantIdx = 0;
       let lastFocusEl = null;
+
+      const SECTION_GALLERY_TINTS = {
+        patisserie: '#E5F4EC',
+        cakes: '#FBE5EC',
+        terroni: '#FBECE0',
+        menus: '#EFEAF8',
+        gifting: '#FAF1D2',
+        visit: '#F6EFE3'
+      };
+
+      const SECTION_STORY_NOTES = {
+        patisserie: 'Plated fresh every morning at Caramellow Bakery — crisp textures, real dairy cream, and balanced sweetness crafted by Anushka Arora’s pastry team.',
+        cakes: 'Handcrafted custom celebration cake made to match your colours, flavours, and message. Please place bespoke orders 2–3 days ahead.',
+        terroni: 'Prepared fresh to order at Terroni by Caramellow, SCO 81–82, Urban Estate Phase 2 — available for dine-in, takeaway, and Jalandhar delivery.',
+        menus: 'Official printed Caramellow Bakery & Terroni menu sheet. Double-click the image or tap Zoom + to inspect every dish and price clearly.',
+        gifting: 'Bespoke festive and corporate gift hamper ribboned to order with French macarons, fudgy brownies, tea cakes, and optional custom branding.',
+        visit: 'Real storefront and dining-room photography from our Urban Estate Phase 2 flagship & Model Town patisserie in Jalandhar.'
+      };
 
       function setLbZoom(z) {
         lbZoom = Math.max(1, Math.min(2.8, z));
         lbMediaWrap.style.transform = `scale(${lbZoom})`;
         lbMediaWrap.classList.toggle('zoomed', lbZoom > 1.05);
-        lbZoomBtn.textContent = lbZoom > 1.05 ? '−' : '+';
+        lbZoomBtn.textContent = lbZoom > 1.05 ? 'Reset 100%' : 'Zoom +';
+      }
+
+      function renderLightboxReviewPreview(photoId) {
+        const stats = getRatingStats(photoId);
+        lbReviewPreview.innerHTML = '';
+        const head = document.createElement('div');
+        head.className = 'lb-review-preview-head';
+        const quote = document.createElement('p');
+        quote.className = 'lb-review-preview-quote';
+
+        if (stats.list.length > 0) {
+          const latest = stats.list[0];
+          const stars = '★'.repeat(Math.max(1, Math.min(5, Math.round(latest.rating))));
+          head.innerHTML = `<span>Latest Guest Note · ${latest.name}</span><span style="color:#C98B2B;letter-spacing:0.06em;">${stars}</span>`;
+          quote.textContent = `“${latest.text}”`;
+        } else {
+          head.innerHTML = `<span>Guest Reviews</span><span style="opacity:0.7;">No notes yet</span>`;
+          quote.textContent = 'Tried this treat at Caramellow? Share a star rating and tasting note for fellow Jalandhar dessert lovers.';
+        }
+
+        const link = document.createElement('button');
+        link.type = 'button';
+        link.className = 'lb-review-link';
+        link.textContent = stats.count > 0 ? `Read all ${stats.count} review${stats.count === 1 ? '' : 's'} or add yours` : 'Be the first to rate & review';
+        link.addEventListener('click', () => openReviewModal(photoId));
+
+        lbReviewPreview.append(head, quote, link);
+      }
+
+      function syncLightboxPricing(photo) {
+        const isOrderable = Boolean(photo.orderable);
+        lbQtyVal.textContent = String(lbQty);
+
+        if (!isOrderable) {
+          lbPriceDisplay.innerHTML = `<span class="lb-price-unit" style="margin-left:0;">In-Store Feature · Gallery Photo</span>`;
+          lbPurchaseBar.classList.remove('show');
+          lbCartBtn.classList.remove('show');
+          lbWaBtn.classList.remove('show');
+          return;
+        }
+
+        const unitPrice = photo.isCustomCake ? CAKE_VARIANTS[lbVariantIdx].price : (photo.unitPrice || 245);
+        const total = unitPrice * lbQty;
+        const unitLabel = photo.isCustomCake
+          ? CAKE_VARIANTS[lbVariantIdx].label.split('·')[0].trim()
+          : (photo.section === 'gifting' ? 'per hamper' : 'per item');
+
+        if (unitPrice > 0) {
+          lbPriceDisplay.innerHTML = `₹${unitPrice.toLocaleString('en-IN')}<span class="lb-price-unit">${unitLabel}</span>`;
+          lbCartBtn.textContent = `+ Add to Bag · ₹${total.toLocaleString('en-IN')}`;
+        } else {
+          lbPriceDisplay.innerHTML = `Custom Quote<span class="lb-price-unit">${unitLabel}</span>`;
+          lbCartBtn.textContent = `+ Add Quote Request (${lbQty})`;
+        }
+
+        lbPurchaseBar.classList.add('show');
+        lbCartBtn.classList.add('show');
+        lbWaBtn.classList.add('show');
+
+        const variantNote = photo.isCustomCake ? ` (${CAKE_VARIANTS[lbVariantIdx].label})` : '';
+        lbWaBtn.href = waLink(`Hi Caramellow! I'd like to order ${lbQty} × ${photo.caption}${variantNote}.`);
+      }
+
+      function renderLightboxThumbs() {
+        lbThumbs.innerHTML = '';
+        if (lbList.length <= 1) {
+          lbThumbs.style.display = 'none';
+          return;
+        }
+        lbThumbs.style.display = 'flex';
+        const windowSize = 7;
+        const half = Math.floor(windowSize / 2);
+        let start = Math.max(0, lbIndex - half);
+        let end = Math.min(lbList.length, start + windowSize);
+        if (end - start < windowSize) start = Math.max(0, end - windowSize);
+
+        for (let i = start; i < end; i++) {
+          const itemId = lbList[i];
+          const item = PHOTO_MAP[itemId];
+          if (!item) continue;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'lb-thumb-btn' + (i === lbIndex ? ' active' : '');
+          btn.setAttribute('aria-label', `View ${item.caption}`);
+          btn.setAttribute('aria-current', i === lbIndex ? 'true' : 'false');
+
+          const img = document.createElement('img');
+          img.src = getBestPhotoSrc(itemId, false);
+          img.alt = '';
+          img.loading = 'lazy';
+          img.onerror = () => {
+            if (img.src !== item.full && !uploadedPhotoUrls[itemId]) {
+              img.src = item.full;
+            } else {
+              btn.innerHTML = `<span class="lb-thumb-fallback">#${itemId}</span>`;
+            }
+          };
+          btn.appendChild(img);
+          btn.addEventListener('click', () => {
+            lbIndex = i;
+            renderLightboxSlide();
+          });
+          lbThumbs.appendChild(btn);
+        }
       }
 
       function renderLightboxSlide() {
@@ -6017,9 +6539,14 @@
         if (!photo) return;
 
         setLbZoom(1);
-        lbCounter.textContent = `${photo.manifestIndex} / ${PHOTOS.length}`;
+        lbQty = 1;
+        lbVariantIdx = 0;
+
+        lbGallery.style.setProperty('--lb-tint', SECTION_GALLERY_TINTS[photo.section] || '#F6EFE3');
+        lbCounter.textContent = `Photo #${photo.id} · ${photo.manifestIndex} / ${PHOTOS.length}`;
         lbCaption.textContent = photo.caption;
         lbSub.textContent = `${lbSectionName} · Item ${lbIndex + 1} of ${lbList.length}`;
+        lbStoryNote.textContent = SECTION_STORY_NOTES[photo.section] || SECTION_STORY_NOTES.patisserie;
 
         lbFallback.classList.remove('show');
         lbImg.style.display = 'block';
@@ -6029,14 +6556,48 @@
         lbRateBtn.innerHTML = formatRatingHtml(photo.id);
         lbRateBtn.onclick = () => openReviewModal(photo.id);
 
-        lbCartBtn.classList.toggle('show', Boolean(photo.orderable));
-        lbCartBtn.onclick = () => addToCart(photo.id);
-
-        const isOrderable = Boolean(photo.orderable);
-        lbWaBtn.classList.toggle('show', isOrderable);
-        if (isOrderable) {
-          lbWaBtn.href = waLink(`Hi Caramellow! I'd like to order: ${photo.caption}`);
+        if (photo.isCustomCake) {
+          lbVariantWrap.classList.add('show');
+          lbVariants.innerHTML = '';
+          CAKE_VARIANTS.forEach((v, idx) => {
+            const vb = document.createElement('button');
+            vb.type = 'button';
+            vb.className = 'lb-variant-btn' + (idx === lbVariantIdx ? ' active' : '');
+            vb.textContent = v.label;
+            vb.setAttribute('role', 'radio');
+            vb.setAttribute('aria-checked', String(idx === lbVariantIdx));
+            vb.addEventListener('click', () => {
+              lbVariantIdx = idx;
+              lbVariants.querySelectorAll('.lb-variant-btn').forEach((el, i) => {
+                el.classList.toggle('active', i === lbVariantIdx);
+                el.setAttribute('aria-checked', String(i === lbVariantIdx));
+              });
+              syncLightboxPricing(photo);
+            });
+            lbVariants.appendChild(vb);
+          });
+        } else {
+          lbVariantWrap.classList.remove('show');
+          lbVariants.innerHTML = '';
         }
+
+        lbQtyMinus.onclick = () => {
+          if (lbQty > 1) {
+            lbQty -= 1;
+            syncLightboxPricing(photo);
+          }
+        };
+        lbQtyPlus.onclick = () => {
+          if (lbQty < 25) {
+            lbQty += 1;
+            syncLightboxPricing(photo);
+          }
+        };
+        lbCartBtn.onclick = () => addToCart(photo.id, lbQty, photo.isCustomCake ? lbVariantIdx : null);
+
+        syncLightboxPricing(photo);
+        renderLightboxReviewPreview(photo.id);
+        renderLightboxThumbs();
       }
 
       lbImg.addEventListener('error', () => {
@@ -6075,7 +6636,9 @@
       function closeLightbox() {
         lightbox.classList.remove('open');
         lightbox.setAttribute('aria-hidden', 'true');
-        document.body.classList.remove('no-scroll');
+        if (!cartDrawer.classList.contains('open') && !reviewModal.classList.contains('open')) {
+          document.body.classList.remove('no-scroll');
+        }
         setLbZoom(1);
         if (lastFocusEl && typeof lastFocusEl.focus === 'function') lastFocusEl.focus();
       }
@@ -6093,7 +6656,7 @@
       lbMediaWrap.addEventListener('dblclick', () => setLbZoom(lbZoom > 1.05 ? 1 : 2));
 
       lightbox.addEventListener('click', (e) => {
-        if (e.target === lightbox || e.target === lbStage) closeLightbox();
+        if (e.target === lightbox) closeLightbox();
       });
 
       /* ============================================================
