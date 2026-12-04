@@ -1,0 +1,6 @@
+{
+  "name": "Caramellow Bakery",
+  "description": "Custom wedding and birthday cakes, baked cheesecakes, French macarons and Terroni café in Jalandhar. Urban Estate Phase 2 and Model Town. Open daily 11 AM–11 PM.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
